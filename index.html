@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SafeClick SL</title>
+<meta name="claude:search" content="A free study website on cyber safety: cyberbullying, cybercrime, copyright, digital footprint and cybersecurity. It has topic search and a short quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f8fb;--card:#fff;--ink:#102a43;--line:#c9d6e2;--accent:#0b6e69;--band:#102a43;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1b2a;--card:#14263a;--ink:#e6eef6;--line:#2c4560;--accent:#5fd0c5;--band:#08131f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1b2a;--card:#14263a;--ink:#e6eef6;--line:#2c4560;--accent:#5fd0c5;--band:#08131f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Source Sans 3',system-ui,sans-serif}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0 0 8px}
+header{background:var(--band);color:#fff;padding:40px 20px}
+.w{max-width:760px;margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 20px}
+a{color:var(--accent)}
+input,button{font:inherit;padding:10px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input{width:100%}
+button{cursor:pointer;font-weight:600}
+main{padding:0 20px 40px}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+h2{margin:36px 0 8px}
+fieldset{border:1px solid var(--line);border-radius:6px;margin:10px 0}
+label{display:block}label input{width:auto;margin-right:8px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>SafeClick SL</h1>
+<p>Think before you click.</p>
+</div></header>
+<nav class="w" id="nav"></nav>
+<main class="w">
+<input id="search" type="search" aria-label="Search topics" placeholder="Search topics, for example phishing">
+<p id="none" hidden>No topic matches. Try a shorter word.</p>
+<div id="topics"></div>
+<section id="quiz"><h2>Quiz</h2><div id="qs"></div><button id="score">Check my answers</button> <strong id="total" aria-live="polite"></strong></section>
+<section><h2>Need help?</h2><p>In India, report cybercrime at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>. If money has been taken or is at risk, call <a href="tel:1930">1930</a> at once and tell your bank. In immediate danger, call 112.</p>
+<p><small>For learning only. This is not legal advice.</small></p></section>
+</main>
+<script>
+const data=[
+['bully','Cyberbullying',[
+['What it is','Using digital technology on purpose to harass, threaten, embarrass or harm someone. It can happen at any time and spread very fast.'],
+['Common forms','Harassment, impersonation, cyberstalking, public humiliation, deliberate exclusion from groups and threatening messages.'],
+['Effects','Fear, stress and anxiety, trouble concentrating on studies, lower confidence, strained relationships and damaged reputation.'],
+['What to do','Do not reply to abuse. Block and report the person. Keep screenshots when it is safe. Tell a parent, teacher or trusted adult. Respect others online.']]],
+['crime','Cybercrime',[
+['What it is','Unlawful activity involving computers, devices, networks or the internet.'],
+['Types','Phishing, identity theft, online financial fraud, hacking, malware, ransomware, data theft and online impersonation.'],
+['Causes','Low awareness, weak passwords, sharing secrets with strangers, suspicious links and downloads, poorly protected systems and growing reliance on online services.'],
+['Effects','Money loss, privacy violations, damaged reputation, business disruption and data loss.'],
+['Prevention','Use strong, unique passwords and two-factor authentication. Never share an OTP, PIN or password. Avoid suspicious links. Install from trusted sources, keep software updated and report suspected crime.']]],
+['law','Copyright and regulations',[
+['Copyright','Legal protection for original works such as books, photos, music, films and software. It gives creators certain exclusive rights, encourages creativity and lets them earn from their work.'],
+['Common violations','Sharing pirated films, using photos or music without the needed permission, and publishing someone else’s work without permission.'],
+['Plagiarism','Presenting another person’s words or ideas as your own. Write in your own words, quote properly and credit sources.'],
+['Digital regulation','Laws and rules that guard against fraud and exploitation, protect privacy and creative work, and hold platforms accountable.'],
+['Laws in India','Copyright Act, 1957. Information Technology Act, 2000. Digital Personal Data Protection Act, 2023, which is being brought into force in phases: most duties on organisations start in May 2027.']]],
+['footprint','Digital footprint',[
+['What it is','The trail of data you leave when using the internet and digital devices.'],
+['Active and passive','Active: what you share on purpose, such as posts and comments. Passive: what is collected about you, such as cookies, location and device data.'],
+['Why it matters','It can affect your reputation, privacy, admissions, jobs and digital identity.'],
+['Risks','Exposed personal details, misused photos, phishing, identity theft, tracking and old posts that stay online.'],
+['Manage it','Think before posting. Review privacy settings and app permissions. Decline unknown requests. Remove needless public information and search your own name.']]],
+['safety','Safety and security',[
+['Accounts','Use long, unique passwords, never share them, and turn on two-factor authentication.'],
+['Devices','Update software, use security software and a screen lock, avoid unknown USB devices and log out on shared computers.'],
+['Browsing and email','Check addresses and senders. Be wary of pop-ups, unexpected attachments and requests for an OTP. Take care on public Wi-Fi.'],
+['Data and social media','Back up important files. Limit who sees your posts and avoid sharing your location publicly.'],
+['Everyone’s role','Parents and teachers teach safe habits. Organisations set policies, train staff and respond to incidents.']]],
+['cyber','Cybersecurity',[
+['What it is','Protecting devices, networks, applications and information from attacks and unauthorised access.'],
+['CIA triad','Confidentiality: only authorised people can see data. Integrity: data stays accurate. Availability: it is there when needed.'],
+['Threats','Malware, phishing, ransomware, social engineering (manipulating people), data breaches and denial-of-service attacks that overwhelm a service.'],
+['Types','Network, application, information, cloud, endpoint, operational and mobile security.'],
+['Technologies','Firewalls, encryption, antivirus, intrusion detection, multi-factor authentication and security monitoring.'],
+['Where it matters','Education, banking, healthcare, business, government and communication.'],
+['The future','AI, cloud and smart devices raise its importance. AI helps spot threats, and criminals can misuse it too.']]]];
+const $=id=>document.getElementById(id);
+function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent.appendChild(e);return e}
+data.forEach(([id,name,items])=>{
+const b=el('button',name,$('nav'));b.onclick=()=>{$('search').value='';filter();$(id).scrollIntoView()};
+const s=el('section','',$('topics'));s.id=id;el('h2',name,s);
+items.forEach(([t,x])=>{const d=el('details','',s);el('summary',t,d);el('p',x,d)})});
+el('button','Quiz',$('nav')).onclick=()=>$('quiz').scrollIntoView();
+function filter(){const q=$('search').value.trim().toLowerCase();let any=false;
+document.querySelectorAll('#topics section').forEach(s=>{let hit=false;s.querySelectorAll('details').forEach(d=>{const m=!q||d.textContent.toLowerCase().includes(q);d.hidden=!m;d.open=!!q&&m;hit=hit||m});s.hidden=!hit;any=any||hit});
+$('none').hidden=any}
+$('search').oninput=filter;
+const quiz=[
+['A message asks for your OTP to “verify” your account. What should you do?',['Share it quickly','Refuse and report it','Send half of it'],1],
+['Which is part of your passive digital footprint?',['A photo you post','A comment you write','Cookies collected about your browsing'],2],
+['What does the I in the CIA triad stand for?',['Integrity','Internet','Identity'],0],
+['Copying an article and submitting it as your own is',['Encryption','Plagiarism','Phishing'],1],
+['What does ransomware do?',['Speeds up a device','Blocks access to data and demands payment','Backs up files'],1]];
+quiz.forEach(([q,opts],i)=>{const f=el('fieldset','',$('qs'));el('legend',(i+1)+'. '+q,f);opts.forEach((o,j)=>{const l=el('label','',f),r=el('input','',l);r.type='radio';r.name='q'+i;r.value=j;l.append(o)})});
+$('score').onclick=()=>{let s=0,done=0;quiz.forEach((q,i)=>{const c=document.querySelector('input[name=q'+i+']:checked');if(c){done++;if(+c.value===q[2])s++}});
+$('total').textContent=done<quiz.length?'Answer all '+quiz.length+' questions first.':'You scored '+s+' out of '+quiz.length+'.'};
+</script>
+</body>
+</html>
